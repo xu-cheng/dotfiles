@@ -3,18 +3,18 @@
 ## Generate SSH Key
 
 ```bash
-# RSA Key for compatibility
-$ ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa -C "your_email@youremail.com"
-# EdDSA Key for performance
-$ ssh-keygen -t ed25519 -o -a 100 -f ~/.ssh/id_ed25519 -C "your_email@youremail.com"
+# RSA Key
+ssh-keygen -t rsa -b 4096 -a 100 -f ~/.ssh/id_rsa -C "your_email@youremail.com"
+# ECDSA Key (P-384)
+ssh-keygen -t ecdsa -b 384 -a 100 -f ~/.ssh/id_ecdsa -C "your_email@youremail.com"
+# Post-Quantum Key
+ssh-keygen -t mldsa44-ed25519 -a 100 -f ~/.ssh/id_mldsa44_ed25519 -C "your_email@youremail.com"
 ```
 
-* `-o`: Use OpenSSH key format rather than the older PEM format.
-* `-a <N>`: KDF rounds. (Require new format)
+- `-a <N>`: KDF rounds.
 
 ## Add key to ssh-agent
 
 ```bash
-$ ssh-add -K /path/to/private_key
+ssh-add -K /path/to/private_key
 ```
-
