@@ -2,7 +2,7 @@
 
 ## Generate GPG Key
 
-Ref: https://www.gniibe.org/memo/software/gpg/keygen-25519.html
+Ref: <https://www.gniibe.org/memo/software/gpg/keygen-25519.html>
 
 ```bash
 gpg --expert --full-gen-key
