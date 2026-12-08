@@ -182,6 +182,7 @@ vim.api.nvim_create_autocmd("User", {
     pattern = { "TSUpdate" },
     callback = function()
         local parsers = require("nvim-treesitter.parsers")
+        ---@diagnostic disable: missing-fields
         parsers.ghostty = {
             install_info = {
                 url = "https://github.com/bezhermoso/tree-sitter-ghostty",
@@ -200,5 +201,13 @@ vim.api.nvim_create_autocmd("User", {
                 queries = "queries",
             },
         }
+        parsers.tmux = {
+            install_info = {
+                url = "https://github.com/Freed-Wu/tree-sitter-tmux",
+                queries = "queries",
+                generate = true,
+            },
+        }
+        ---@diagnostic enable: missing-fields
     end,
 })
